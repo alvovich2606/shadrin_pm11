@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Меню</h1>
+<a href="/menu/create">+ Добавить позицию</a>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <thead>
+        <tr>
+            <th>Категория</th>
+            <th>Название</th>
+            <th>Цена</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.категория }}</td>
+            <td>{{ item.название }}</td>
+            <td>{{ item.цена }} ₽</td>
+            <td><a href="/menu/{{ item.id }}/delete" onclick="return confirm('Удалить?')">Удалить</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

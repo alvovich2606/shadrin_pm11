@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Новый гость</h1>
+<form method="POST">
+    <p><label>Фамилия:</label><br><input type="text" name="фамилия" required></p>
+    <p><label>Имя:</label><br><input type="text" name="имя" required></p>
+    <p><label>Отчество:</label><br><input type="text" name="отчество"></p>
+    <p><label>Телефон:</label><br><input type="text" name="телефон" required></p>
+    <p><label>Email:</label><br><input type="email" name="email"></p>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

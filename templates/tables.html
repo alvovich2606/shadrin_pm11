@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Столики</h1>
+<a href="/table/create">+ Добавить столик</a>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Мест</th>
+            <th>Расположение</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in tables %}
+        <tr>
+            <td>{{ t.номер }}</td>
+            <td>{{ t.количество_мест }}</td>
+            <td>{{ t.расположение }}</td>
+            <td><a href="/table/{{ t.id }}/delete" onclick="return confirm('Удалить?')">Удалить</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Новая позиция меню</h1>
+<form method="POST">
+    <p><label>Название:</label><br><input type="text" name="название" required></p>
+    <p><label>Цена:</label><br><input type="number" step="0.01" name="цена" required></p>
+    <p><label>Категория:</label><br>
+        <select name="категория">
+            <option value="горячее">Горячее</option>
+            <option value="салат">Салат</option>
+            <option value="напиток">Напиток</option>
+            <option value="десерт">Десерт</option>
+        </select>
+    </p>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

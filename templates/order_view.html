@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Просмотр заказа #{{ order.id }}</h1>
+<p><strong>Дата:</strong> {{ order.дата_время[:16] }}</p>
+<p><strong>Гость:</strong> {{ order.гость }}</p>
+<p><strong>Столик:</strong> {{ order.столик }}</p>
+<p><strong>Статус:</strong> {{ order.статус }}</p>
+<p><strong>Комментарий:</strong> {{ order.комментарий or '—' }}</p>
+<h3>Состав заказа</h3>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <thead>
+        <tr><th>Позиция</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.название }}</td>
+            <td>{{ item.количество }}</td>
+            <td>{{ item.цена_на_момент }} ₽</td>
+            <td>{{ item.сумма }} ₽</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p><strong>Итого:</strong> {{ order.сумма or 0 }} ₽</p>
+{% endblock %}

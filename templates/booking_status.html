@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Изменение статуса бронирования ({{ booking.дата_время[:16] }})</h1>
+<form method="POST">
+    <p><label>Новый статус:</label><br>
+        <select name="id_статуса">
+            {% for s in statuses %}
+            <option value="{{ s.id }}">{{ s.название }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

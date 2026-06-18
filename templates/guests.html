@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Гости</h1>
+<a href="/guest/create">+ Добавить гостя</a>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <thead>
+        <tr>
+            <th>Фамилия</th>
+            <th>Имя</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for g in guests %}
+        <tr>
+            <td>{{ g.фамилия }}</td>
+            <td>{{ g.имя }}</td>
+            <td>{{ g.телефон }}</td>
+            <td>{{ g.email or '' }}</td>
+            <td><a href="/guest/{{ g.id }}/delete" onclick="return confirm('Удалить?')">Удалить</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

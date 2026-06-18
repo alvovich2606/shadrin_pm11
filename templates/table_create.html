@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Новый столик</h1>
+<form method="POST">
+    <p><label>Номер:</label><br><input type="text" name="номер" required></p>
+    <p><label>Количество мест:</label><br><input type="number" name="количество_мест" required></p>
+    <p><label>Расположение:</label><br>
+        <select name="расположение">
+            <option value="зал">Зал</option>
+            <option value="терраса">Терраса</option>
+        </select>
+    </p>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

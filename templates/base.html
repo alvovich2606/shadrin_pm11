@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Учёт бронирований и заказов кафе</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="/">Бронирования</a>
+            <a href="/guests">Гости</a>
+            <a href="/tables">Столики</a>
+            <a href="/menu">Меню</a>
+            <a href="/orders">Заказы</a>
+            <a href="/booking/create">Новое бронирование</a>
+            <a href="/order/create">Новый заказ</a>
+        </nav>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

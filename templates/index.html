@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Бронирования столиков</h1>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <thead>
+        <tr>
+            <th>Дата и время</th>
+            <th>Гость</th>
+            <th>Столик</th>
+            <th>Кол-во гостей</th>
+            <th>Статус</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.дата_время[:16] }}</td>
+            <td>{{ b.гость }}</td>
+            <td>{{ b.столик }}</td>
+            <td>{{ b.количество_гостей }}</td>
+            <td style="color: {% if b.статус == 'Подтверждено' %}green{% elif b.статус == 'Отменено' %}red{% else %}orange{% endif %};">
+                {{ b.статус }}
+            </td>
+            <td>
+                <a href="/booking/{{ b.id }}/status">Изменить статус</a>
+                <a href="/booking/{{ b.id }}/delete" onclick="return confirm('Удалить?')">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

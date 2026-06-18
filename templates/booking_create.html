@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Новое бронирование</h1>
+<form method="POST">
+    <p><label>Гость:</label><br>
+        <select name="id_гостя" required>
+            {% for g in guests %}
+            <option value="{{ g.id }}">{{ g.фамилия }} {{ g.имя }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    <p><label>Столик:</label><br>
+        <select name="id_столика" required>
+            {% for t in tables %}
+            <option value="{{ t.id }}">{{ t.номер }} ({{ t.количество_мест }} мест)</option>
+            {% endfor %}
+        </select>
+    </p>
+    <p><label>Дата и время:</label><br>
+        <input type="datetime-local" name="дата_время" required></p>
+    <p><label>Количество гостей:</label><br>
+        <input type="number" name="количество_гостей" required></p>
+    <p><label>Комментарий:</label><br>
+        <textarea name="комментарий"></textarea></p>
+    <button type="submit">Забронировать</button>
+</form>
+{% endblock %}

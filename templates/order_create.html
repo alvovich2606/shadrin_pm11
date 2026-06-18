@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Новый заказ</h1>
+<form method="POST">
+    <p><label>Гость:</label><br>
+        <select name="id_гостя" required>
+            {% for g in guests %}
+            <option value="{{ g.id }}">{{ g.фамилия }} {{ g.имя }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    <p><label>Столик:</label><br>
+        <select name="id_столика" required>
+            {% for t in tables %}
+            <option value="{{ t.id }}">{{ t.номер }}</option>
+            {% endfor %}
+        </select>
+    </p>
+    <p><label>Комментарий:</label><br>
+        <textarea name="комментарий"></textarea></p>
+    <h3>Позиции заказа</h3>
+    <div id="order-items">
+        <p>
+            <select name="позиции">
+                {% for item in menu_items %}
+                <option value="{{ item.id }}">{{ item.название }} ({{ item.цена }} ₽)</option>
+                {% endfor %}
+            </select>
+            <input type="number" name="количества" placeholder="Кол-во" min="1" value="1">
+        </p>
+    </div>
+    <button type="button" onclick="addItem()">+ Добавить позицию</button>
+    <p><button type="submit">Создать заказ</button></p>
+</form>
+
+<script>
+    function addItem() {
+        const container = document.getElementById('order-items');
+        const newItem = document.createElement('p');
+        newItem.innerHTML = `
+            <select name="позиции">
+                {% for item in menu_items %}
+                <option value="{{ item.id }}">{{ item.название }} ({{ item.цена }} ₽)</option>
+                {% endfor %}
+            </select>
+            <input type="number" name="количества" placeholder="Кол-во" min="1" value="1">
+        `;
+        container.appendChild(newItem);
+    }
+</script>
+{% endblock %}
